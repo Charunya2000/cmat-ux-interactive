@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+dist/
+.vite/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+parser_server/.env
+parser_server/.env.*
+
+# Python caches and local virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Logs and runtime files
+*.log
+*.tmp
+*.temp
+*.pid
+*.sqlite
+*.sqlite3
+*.db
+parser_server/*_cache.json
+parser_server/qa_sessions.json
+parser_server/roster_override.json
+parser_server/routing_rules.json
+parser_server/bob_assignments.json
+parser_server/scoring_examples.json
+parser_server/rubric_guides.json
+parser_server/test_output.txt
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Test and coverage outputs
+coverage/
+.coverage
+htmlcov/
+
+# Local validation/source documents
+source_files/
+
+#Bat File
+*.bat
+.claude

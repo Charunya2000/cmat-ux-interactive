@@ -1,0 +1,35 @@
+name: CMAT CI
+
+on:
+  push:
+    branches: ["main", "master", "Intake-only-changes-*"]
+  pull_request:
+
+jobs:
+  frontend:
+    name: Frontend Tests & Production Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  backend:
+    name: Backend Parser, Attachment & Scoring Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "parser_server/requirements-dev.txt"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r parser_server/requirements-dev.txt
+      - run: python -m py_compile parser_server/parse_file.py parser_server/doc_parsers.py parser_server/attachment_resolver.py parser_server/word_exporter.py parser_server/roster_store.py parser_server/llm_gateway.py
+      - run: python -m pytest -q

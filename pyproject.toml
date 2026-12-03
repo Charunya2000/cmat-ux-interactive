@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+testpaths = ["parser_server"]
+python_files = ["test_*.py"]
+norecursedirs = [".venv", "venv", "node_modules", "dist", "source_files", "docs"]
